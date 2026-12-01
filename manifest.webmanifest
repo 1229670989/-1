@@ -1,0 +1,19 @@
+{
+  "name": "行测训练助手",
+  "short_name": "行测助手",
+  "description": "行测速算技巧闯关训练：八关平行关卡，先学原理再闯 10 题。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f5fa",
+  "theme_color": "#6d5dfc",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

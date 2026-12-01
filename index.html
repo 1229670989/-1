@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>行测训练助手</title>
+<meta name="theme-color" content="#6d5dfc">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="行测助手">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <button class="back" id="btnBack" hidden aria-label="返回">‹</button>
+  <h1 id="topTitle">行测训练助手</h1>
+</header>
+
+<main>
+
+  <!-- 首页：模块总览 -->
+  <section class="view" id="view-home">
+    <div class="hero home-hero">
+      <div class="badge">免👀q1533131182</div>
+      <h2>再坚持一段，答案会越来越近</h2>
+      <div class="pill-line"><i></i>累计用户量已经突破 10000</div>
+    </div>
+
+    <div class="card report">
+      <div class="report-head">
+        <span class="tag">专属训练报告</span>
+        <button class="link" data-act="stats">点击查看</button>
+      </div>
+      <h3 id="repTitle">专属提分报告待生成</h3>
+      <p id="repText"></p>
+      <div class="report-stats">
+        <div class="rs"><b id="repFocus">未开始</b><span>优先突破</span></div>
+        <div class="rs"><b id="repRate">—</b><span>综合正确率</span></div>
+        <div class="rs"><b id="repQty">0</b><span>已分析题量</span></div>
+      </div>
+    </div>
+
+    <div id="moduleList"></div>
+  </section>
+
+  <!-- 速算技巧闯关（模块页） -->
+  <section class="view" id="view-mod" hidden>
+    <div class="hero">
+      <div class="badge">平行关卡 · 无需解锁</div>
+      <h2>速算技巧闯关<span class="h2-suffix">-你敢不厂！？</span></h2>
+      <p class="hero-sub">通过刻意练习，把速算技巧训练成肌肉记忆，直接秒题</p>
+      <div class="pills">
+        <button data-act="learn-first">先学原理</button>
+        <button data-act="quiz-10">再闯 10 题</button>
+        <button data-act="stats">继续累计统计</button>
+      </div>
+    </div>
+
+    <div class="overview card">
+      <div class="mini"><span>累计题量</span><b id="ovTotal">0</b></div>
+      <div class="mini"><span>综合正确率</span><b id="ovRate">—</b></div>
+    </div>
+
+    <div id="levelList"></div>
+  </section>
+
+  <!-- 关卡页：学习 / 闯关（不显示页签，靠入口和按钮切换） -->
+  <section class="view" id="view-level" hidden>
+    <div id="panel-learn">
+      <div id="learnBody"></div>
+      <div class="card tips" id="learnTips" hidden></div>
+      <button class="btn primary wide" id="learnStart">开始 10 题训练</button>
+    </div>
+
+    <div id="panel-quiz" hidden>
+      <div id="quizIdle" class="card idle">
+        <p>一组 10 题，做完给诊断。</p>
+        <button class="btn primary wide" id="quizStart">开始训练</button>
+        <button class="link" data-act="tolearn">先看讲解</button>
+      </div>
+
+      <div id="quizRun" hidden>
+        <div class="bar">
+          <span id="tProg">1 / 10</span>
+          <span id="tTotal">总 00:00</span>
+          <span id="tTime">本题 0.0s</span>
+        </div>
+        <div class="card qcard">
+          <button class="hint-btn" id="tHintBtn">提示</button>
+          <p class="qtitle" id="tTitle" hidden></p>
+          <div class="qexpr" id="tExpr"></div>
+        </div>
+        <div class="opts" id="tOpts"></div>
+      </div>
+
+      <div id="quizDone" hidden>
+        <div class="card res">
+          <p class="res-label">本组正确率</p>
+          <div class="res-rate" id="rRate">—</div>
+          <div class="res-row">
+            <div><span>答对</span><b id="rRight">0</b></div>
+            <div><span>平均每题</span><b id="rAvg">—</b></div>
+            <div><span>本组用时</span><b id="rTotal">—</b></div>
+          </div>
+        </div>
+        <div class="card review-card">
+          <div class="review-top">
+            <span class="sec-t">逐题回顾</span>
+            <span class="review-hint">点题号看解析</span>
+          </div>
+          <div class="qgrid" id="qGrid"></div>
+        </div>
+        <button class="btn primary wide" id="rAgain">再来一组</button>
+        <button class="link" data-act="tolearn">回看讲解</button>
+      </div>
+    </div>
+
+    <!-- 逐题回顾弹层 -->
+    <div class="sheet" id="review" hidden>
+      <div class="sheet-mask" data-act="revclose"></div>
+      <div class="sheet-body">
+        <div class="sheet-head">
+          <b id="rvNo">第 1 题</b>
+          <button class="link" data-act="revclose">关闭</button>
+        </div>
+        <div class="rv-expr" id="rvExpr"></div>
+        <p class="rv-title" id="rvTitle"></p>
+        <div class="rv-ans" id="rvMine"></div>
+        <div class="rv-ans" id="rvRight"></div>
+        <div class="rv-tip" id="rvTip"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 统计页 -->
+  <section class="view" id="view-stat" hidden>
+    <div class="card">
+      <p class="sec-t">各关累计</p>
+      <p class="sec-sum" id="statSum"></p>
+      <div id="statList"></div>
+    </div>
+    <button class="btn ghost wide" id="statClear">清空全部统计</button>
+  </section>
+
+  <!-- 占位页 -->
+  <section class="view" id="view-soon" hidden>
+    <div class="soon">
+      <div class="soon-icon" id="soonIcon">📘</div>
+      <h2 id="soonTitle"></h2>
+      <p>内容还在整理，先把位置留出来。</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="tabbar" id="tabbar" hidden>
+  <button class="tab" data-tab="home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.1 3.3 10v10.9h6.1v-6.2h5.2v6.2h6.1V10z"/></svg>
+    <span>首页</span>
+  </button>
+  <button class="tab" data-tab="logic">
+    <svg viewBox="0 0 24 24" aria-hidden="true" class="stroke"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="3.3" class="fill"/></svg>
+    <span>逻辑训练</span>
+  </button>
+  <button class="tab" data-tab="me">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.4 20.4c0-4.2 3.4-6.6 7.6-6.6s7.6 2.4 7.6 6.6z"/></svg>
+    <span>个人中心</span>
+  </button>
+</nav>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
